@@ -1,6 +1,7 @@
 package io.github.cloudjah86.xbulkload.ui
 
 import android.annotation.SuppressLint
+import android.content.pm.ApplicationInfo
 import android.graphics.Bitmap
 import android.os.Message
 import android.util.Log
@@ -334,6 +335,8 @@ fun LoginScreen(onBack: () -> Unit) {
                 ) {
                     AndroidView(
                         factory = { ctx ->
+                            val debuggable =
+                                (ctx.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
                             WebView(ctx).apply {
                                 configureXWebView(
                                     multiWindow = true,
@@ -393,7 +396,7 @@ fun LoginScreen(onBack: () -> Unit) {
                                         override fun onConsoleMessage(
                                             consoleMessage: ConsoleMessage?
                                         ): Boolean {
-                                            if (view?.isDebuggableApp() == true) {
+                                            if (debuggable) {
                                                 Log.d(
                                                     LOG_TAG,
                                                     "${consoleMessage?.messageLevel()}: " +
