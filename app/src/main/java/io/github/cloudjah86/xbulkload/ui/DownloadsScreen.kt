@@ -46,10 +46,10 @@ fun DownloadsScreen() {
     val repo = app.repository
 
     val failed by repo.mediaDao.observeFailed().collectAsStateWithLifecycle(initialValue = emptyList())
-    val workInfo by WorkManager.getInstance(context)
+    val workInfos by WorkManager.getInstance(context)
         .getWorkInfosForUniqueWorkFlow(DownloadScheduler.UNIQUE_WORK_NAME)
-        .map { it.firstOrNull() }
-        .collectAsState(initial = null)
+        .collectAsState(initial = emptyList())
+    val workInfo = workInfos.firstOrNull()
 
     val allMedia by repo.mediaDao.observeAll().collectAsStateWithLifecycle(initialValue = emptyList())
     val doneCount = allMedia.count { it.state == MediaState.DONE }
