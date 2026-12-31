@@ -1,6 +1,7 @@
 package io.github.cloudjah86.xbulkload.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.Card
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -24,6 +25,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -49,8 +51,9 @@ fun DownloadsScreen() {
         .map { it.firstOrNull() }
         .collectAsState(initial = null)
 
-    val doneCount = rememberCount { repo.mediaDao.observeAll().value.count { it.state == MediaState.DONE } }
-    val pendingCount = rememberCount { repo.mediaDao.observeAll().value.count { it.state == MediaState.PENDING } }
+    val allMedia by repo.mediaDao.observeAll().collectAsStateWithLifecycle(initialValue = emptyList())
+    val doneCount = allMedia.count { it.state == MediaState.DONE }
+    val pendingCount = allMedia.count { it.state == MediaState.PENDING }
 
     Scaffold(
         topBar = { TopAppBar(title = { Text("Downloads") }) }
@@ -120,7 +123,7 @@ fun DownloadsScreen() {
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(
                     onClick = {
-                        repo.mediaDao.retryAllFailed()
+                        kotlinx.coroutines.runBlocking { repo.mediaDao.retryAllFailed() }
                         DownloadScheduler.enqueue(
                             context,
                             io.github.cloudjah86.xbulkload.data.MediaSelection.BOTH,

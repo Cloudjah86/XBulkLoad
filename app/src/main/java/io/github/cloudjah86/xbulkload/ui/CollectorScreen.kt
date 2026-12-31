@@ -46,7 +46,6 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import io.github.cloudjah86.xbulkload.collector.CollectorScripts
 import io.github.cloudjah86.xbulkload.collector.CollectorUiState
 import io.github.cloudjah86.xbulkload.collector.CollectorViewModel
-import io.github.cloudjah86.xbulkload.collector.CollectorViewModel.factory
 import io.github.cloudjah86.xbulkload.data.BatchAccountStatus
 
 @SuppressLint("SetJavaScriptEnabled")
