@@ -103,7 +103,7 @@ fun DownloadsScreen() {
                                     }
                                 }
                                 IconButton(onClick = {
-                                    repo.mediaDao.retryFailed(media.id)
+                                    kotlinx.coroutines.runBlocking { repo.mediaDao.retryFailed(media.id) }
                                     DownloadScheduler.enqueue(
                                         context,
                                         io.github.cloudjah86.xbulkload.data.MediaSelection.BOTH,

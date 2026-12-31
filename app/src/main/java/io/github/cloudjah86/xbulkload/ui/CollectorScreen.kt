@@ -61,7 +61,7 @@ fun CollectorScreen(
     val app = context.applicationContext as io.github.cloudjah86.xbulkload.XBulkLoadApp
     val vm: CollectorViewModel = viewModel(
         key = "collector-$batchId",
-        factory = factory(app, batchId)
+        factory = CollectorViewModel.factory(app, batchId)
     )
     val state by vm.uiState.collectAsStateWithLifecycle()
 
