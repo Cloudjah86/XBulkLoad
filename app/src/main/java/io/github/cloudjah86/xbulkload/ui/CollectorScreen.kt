@@ -1,9 +1,11 @@
 package io.github.cloudjah86.xbulkload.ui
 
 import android.annotation.SuppressLint
+import android.graphics.Bitmap
 import android.view.WindowManager
-import android.webkit.CookieManager
+import android.webkit.WebChromeClient
 import android.webkit.WebView
+import android.webkit.WebViewClient
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -153,11 +155,20 @@ fun CollectorScreen(
                         AndroidView(
                             factory = { ctx ->
                                 WebView(ctx).apply {
-                                    settings.javaScriptEnabled = true
-                                    settings.domStorageEnabled = true
-                                    settings.databaseEnabled = true
-                                    CookieManager.getInstance().setAcceptCookie(true)
-                                    CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                                    configureXWebView(
+                                        multiWindow = false,
+                                        webViewClient = object : WebViewClient() {
+                                            override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
+                                                vm.onPageStarted(url)
+                                                super.onPageStarted(view, url, favicon)
+                                            }
+                                            override fun onPageFinished(view: WebView?, url: String?) {
+                                                vm.onPageFinished(url)
+                                                super.onPageFinished(view, url)
+                                            }
+                                        },
+                                        webChromeClient = WebChromeClient()
+                                    )
                                     addJavascriptInterface(
                                         object {
                                             @android.webkit.JavascriptInterface
@@ -167,17 +178,6 @@ fun CollectorScreen(
                                         },
                                         "XBulkBridge"
                                     )
-                                    webViewClient = object : android.webkit.WebViewClient() {
-                                        override fun onPageStarted(view: WebView?, url: String?, favicon: android.graphics.Bitmap?) {
-                                            vm.onPageStarted(url)
-                                            super.onPageStarted(view, url, favicon)
-                                        }
-                                        override fun onPageFinished(view: WebView?, url: String?) {
-                                            vm.onPageFinished(url)
-                                            super.onPageFinished(view, url)
-                                        }
-                                    }
-                                    webChromeClient = android.webkit.WebChromeClient()
                                     vm.attachWebView(this)
                                     webView = this
                                     webViewCompatAddDocumentStartJavaScript(this)

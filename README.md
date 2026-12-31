@@ -20,4 +20,5 @@ Quelle: `Images/a_Erstelle_mir_Logo_fü.png` (unverändert lassen).
 
 - Nur eigene Inhalte oder Inhalte mit Erlaubnis laden. Beachte X-ToS und Urheberrecht.
 - Login per X-Benutzername/Passwort (Google-/Apple-SSO funktioniert in eingebetteten WebViews oft nicht).
+- Falls die Login-Seite leer bleibt, Android System WebView bzw. Chrome über den Play Store aktualisieren und im Login-Screen „Erneut laden“ nutzen.
 - Sensible Inhalte müssen in den X-Einstellungen aktiviert werden; Hinweisseiten werden manuell bestätigt.
